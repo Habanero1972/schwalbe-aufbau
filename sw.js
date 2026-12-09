@@ -1,5 +1,5 @@
-const V='schwalbe-v35';
-const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png?v=2','icons/icon-512.png?v=2','icons/apple-touch-icon.png?v=2'];
+const V='schwalbe-v36';
+const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png?v=3','icons/icon-512.png?v=3','icons/apple-touch-icon.png?v=3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
